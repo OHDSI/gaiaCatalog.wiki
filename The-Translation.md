@@ -1,0 +1,3 @@
+This would be the translation from the StatisticalVariable to a version of the OMOP CDM extended to support external exposure occurrences.
+
+Stay tuned...
