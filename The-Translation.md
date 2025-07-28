@@ -12,7 +12,7 @@ A timePeriod like this could be represented by a record in an external_exposure_
 
 The external_exposure_era table might be defined as follows:
 
-- external_exposure_era_id
+- external_exposure_era_id 
 - external_exposure_era_concept_id corresponding to the concept_id of the measuredProperty
 - external_exposure_era_statistic_concept_id corresponding to the concept_id of a measuredProperty statistic like "average"
 - external_exposure_era_interval_concept_id like, for example, "monthly" or "yearly"
