@@ -18,7 +18,7 @@ The external_exposure_era table might be defined as follows:
 - external_exposure_era_interval_concept_id like, for example, "monthly" or "yearly"
 - external_exposure_era_start_date corresponding to when, for example, the observation of monthly averages begins
 - external_exposure_era_number_of_observations as determined by the computer like the number of monthly average observations
-- external_exposure_era_number_of_observation_gaps as determined by the computer like the number of gaps between observations
+- external_exposure_era_number_of_observation_gaps as determined by the computer like the number of gaps between these observations
 
 
 
