@@ -6,7 +6,7 @@ A StatisticalVariable has a timePeriod specified in ISO 8601 format. Using that 
 - a **_measuredProperty_** like maximum temperature or the PM2.5 concentration has been aggregated
 - the aggregation is an average **_statistic_** 
 - the aggregation occurs over an _**interval**_ such as a day, a month or a year
-- and that this aggregation is observed **_repeatedly_**
+- and that this aggregation is observed so many times **_repeatedly_**
 
 A timePeriod like this could be represented by a record in an external_exposure_era table in the OMOP CDM that groups all the individual observations. It would be created automatically just like other OMOP CDM era tables are
 
