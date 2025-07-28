@@ -10,7 +10,7 @@ A StatisticalVariable has a timePeriod specified in ISO 8601 format. Using that 
 
 A timePeriod like this could be represented by a record in an external_exposure_era table in the OMOP CDM that groups all the individual observations. It would be created automatically just like other OMOP CDM era tables are
 
-external_exposure_era might be represented as follows:
+The external_exposure_era table might be defined as follows:
 
 - external_exposure_era_id
 - external_exposure_era_concept_id corresponding to the concept_id of the measuredProperty
