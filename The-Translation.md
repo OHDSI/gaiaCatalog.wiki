@@ -1,3 +1,27 @@
-This would be the translation from the StatisticalVariable to a version of the OMOP CDM extended to support external exposure occurrences.
+> [!NOTE]
+> Translation here goes from a StatisticalVariable to the OMOP CDM. There are several topics...
+## Time Period 
+A StatisticalVariable has a timePeriod specified in ISO 8601 format. Using that format you can say that a variable is a time series. You can say that:
 
-Stay tuned...
+- a **_measuredProperty_** like maximum temperature or the PM2.5 concentration has been aggregated
+- the aggregation is an average **_statistic_** 
+- the aggregation occurs over an _**interval**_ such as a day, a month or a year
+- and that this aggregation is observed **_repeatedly_**
+
+A timePeriod like this could be represented by a record in an external_exposure_era table in the OMOP CDM that groups all the individual observations. It would be created automatically just like other OMOP CDM era tables are
+
+external_exposure_era might be represented as follows:
+
+- external_exposure_era_id
+- external_exposure_era_concept_id corresponding to the concept_id of the measuredProperty
+- external_exposure_era_statistic_concept_id corresponding to the concept_id of a measuredProperty statistic like "average"
+- external_exposure_era_interval_concept_id like, for example, "monthly" or "yearly"
+- external_exposure_era_start_date corresponding to when, for example, the observation of monthly averages begins
+- external_exposure_era_number_of_observations as determined by the computer like the number of monthly average observations
+- external_exposure_era_number_of_observation_gaps as determined by the computer like the number of gaps between observations
+
+
+
+
+
+
