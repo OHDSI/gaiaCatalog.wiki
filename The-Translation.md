@@ -35,7 +35,7 @@ OMOP CDM episodes, in general, have these characteristics:
 - episode_end_date
 - episode_end_datetime
 - episode_parent_id could be used to stack eras and their trends hierarchically
-- episode_number can be used to the children of a parent episode
+- episode_number can be used to order the children of a parent episode
 
 
 
