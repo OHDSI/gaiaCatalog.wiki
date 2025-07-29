@@ -1,6 +1,6 @@
 > [!NOTE]
 > Translation here goes from a StatisticalVariable to the OMOP CDM. There are several topics...
-### Time Period 
+### Time period 
 A StatisticalVariable has a timePeriod specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format you can say that a variable is a time series. You can say that:
 
 - a **_measuredProperty_** like maximum temperature or the PM2.5 concentration has been aggregated
