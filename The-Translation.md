@@ -1,14 +1,18 @@
 > [!NOTE]
 > Translation here goes from a StatisticalVariable to the OMOP CDM. There are several topics...
 ### Time series 
-A [StatisticalVariable](https://schema.org/StatisticalVariable) has a timePeriod constraintProperty specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format you can say that a variable is a time series. You can say the variable has:
+A [StatisticalVariable](https://schema.org/StatisticalVariable) has a timePeriod constraintProperty specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format you can say that a StatisticalVariable is a time series. 
 
-- a **_measuredProperty_** like maximum temperature or the PM2.5 concentration
+Indeed, you can say this about a StatisticalVariable:
+
+- it has a **_measuredProperty_** like maximum temperature or the PM2.5 concentration
 - its measuredProperty is the subject of a **_statistic_** like an average
 - its statistic occurs over an _**interval**_ such as a day, a month or a year
-- StatisticalVariable contains a succession of statistics, one for each interval **_repetition_** that the timePeriod constraintProperty specifies
+- it contains a succession of statistics, one for each interval **_repetition_** that the timePeriod constraintProperty specifies
 
-A variable with a timePeriod constraintProperty like this translates into many OMOP CDM external_exposures -- one for each repetition -- together with a record in an external_exposure_era table in the OMOP CDM that groups all the individual observations. For example, the [drug_era](https://ohdsi.github.io/CommonDataModel/cdm54.html#drug_era) table includes a count of its drug_exposure records. Generally speaking, OMOP CDM era tables put individual exposure records into one or more time series, depending on their continuity.
+A StatisticalVariable with a timePeriod constraintProperty like this translates into many OMOP CDM external_exposures -- one for each repetition -- together with a record in an external_exposure_era table in the OMOP CDM that groups all the individual observations. For example, the [drug_era](https://ohdsi.github.io/CommonDataModel/cdm54.html#drug_era) table includes a count of its drug_exposure records. Generally speaking, OMOP CDM era tables put individual occurrence records into one or more time series, depending on their continuity.
+
+The OMOP CDM has these era tables: drug_era, dose_era and condition_era.
 
 external_exposure_era would be created automatically just like other OMOP CDM era tables are.
 
