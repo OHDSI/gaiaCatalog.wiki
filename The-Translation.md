@@ -1,14 +1,16 @@
 > [!NOTE]
 > Translation here goes from a StatisticalVariable to the OMOP CDM. There are several topics...
 ### Time series 
-A StatisticalVariable has a timePeriod specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format you can say that a variable is a time series. You can say that:
+A [StatisticalVariable](https://schema.org/StatisticalVariable) has a timePeriod constraintProperty specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format you can say that a variable is a time series. You can say the variable has:
 
-- a **_measuredProperty_** like maximum temperature or the PM2.5 concentration has been aggregated
-- the aggregation is, for example, an average **_statistic_** 
-- the aggregation occurs over an _**interval**_ such as a day, a month or a year
-- and that this aggregation is observed so many times **_repeatedly_**
+- a **_measuredProperty_** like maximum temperature or the PM2.5 concentration
+- its measuredProperty is the subject of a **_statistic_** like an average
+- its statistic occurs over an _**interval**_ such as a day, a month or a year
+- StatisticalVariable contains a succession of statistics, one for each interval **_repetition_** that the timePeriod constraintProperty specifies
 
-A timePeriod like this could be represented by a record in an external_exposure_era table in the OMOP CDM that groups all the individual observations. It would be created automatically just like other OMOP CDM era tables are
+A variable with a timePeriod constraintProperty like this translates into many OMOP CDM external_exposures -- one for each repetition -- together with a record in an external_exposure_era table in the OMOP CDM that groups all the individual observations. For example, the [drug_era](https://ohdsi.github.io/CommonDataModel/cdm54.html#drug_era) table includes a count of its drug_exposure records. Generally speaking, OMOP CDM era tables put individual exposure records into one or more time series, depending on their continuity.
+
+external_exposure_era would be created automatically just like other OMOP CDM era tables are.
 
 The external_exposure_era table might be defined as follows:
 
@@ -25,7 +27,7 @@ The external_exposure_era table might be defined as follows:
 
 ### Stacking eras
 > [!NOTE]
-> In reality, at a particular place, multiple climate statistics may be in play across the same time period each with their own _**trend**_. In the OMOP CDM we can capture the _**confluence**_ of different climate statistic _**trends**_ across a time period in the [episode](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode) and [episode_event](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode_event) tables. An episode_event corresponds to a _**climate statistic trend**_ and an episode is the collection of these events.
+> In reality, at a particular place, multiple climate statistics may be in play across the same time period each with their own _**trend**_. In the OMOP CDM we can capture the _**confluence**_ of different climate statistic _**trends**_ across a time period in the [episode](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode) and [episode_event](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode_event) tables. An episode_event corresponds to a _**climate statistic trend**_ and an episode is a collection of these events.
 
 OMOP CDM episodes, in general, have these characteristics:
 
@@ -39,7 +41,7 @@ OMOP CDM episodes, in general, have these characteristics:
 - episode_parent_id could be used to stack eras and their trends hierarchically
 - episode_number can be used to order the children of a parent episode
 
-
+An episode_event record includes a foreign key that points to an era and a foreign key that points to the episode of the episode_event. It facilitates the confluence of eras and their trends in an episode
 
 
 
