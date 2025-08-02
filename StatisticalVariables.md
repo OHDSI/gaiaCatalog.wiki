@@ -4,8 +4,8 @@ In a schema.org Dataset these aggregates are represented by a [StatisticalVariab
 
 StatisticalVariable is in the "new" schema.org area, so its use is not entirely settled. So far it looks like this.
 
-* there is something that the StatisticalVariable is aggregating: it is the **_measuredProperty_**
-* there is the aggregator: the **_statType_**
+* there is something that the StatisticalVariable is aggregating: it is the **_measuredProperty_** like precipitation
+* there is the aggregator: it is a **_statType_** like the mode or mean
 
 Together they produce an **_aggregation_**.
 
