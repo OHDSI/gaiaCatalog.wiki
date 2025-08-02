@@ -50,7 +50,7 @@ Episodes have these characteristics:
 - episode_parent_id could be used to stack eras and their trends hierarchically
 - episode_number can be used to order the children of a parent episode
 
-An episode_event record has a foreign key that in our use case points to a record in the external_exposure_era table. A collection of episode_events in our use case sweeps up temporally comparable eras and their trends into an episode. The episode in our use case is a slice of the environment.
+An episode_event record has a foreign key that in our use case points to a record in the external_exposure_era table. A collection of episode_events in our use case sweeps up temporally comparable eras and their trends into an episode. The episode in our use case is a moment of the biome.
 
 
 
