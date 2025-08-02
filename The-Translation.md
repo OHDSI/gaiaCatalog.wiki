@@ -33,7 +33,7 @@ The external_exposure_era table might be defined as follows:
 > [!NOTE]
 > In reality, at a particular place, multiple climate statistics may be in play each with their own _**trend**_ across the same time period. In the OMOP CDM we can capture the _**confluence**_ of different climate statistic _**trends**_ across a time period using the [episode](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode) and [episode_event](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode_event) tables. An episode_event corresponds to a _**climate statistic trend**_ and an episode is a collection of these events.
 
-OMOP CDM episodes, in general, are stages in a life cycle. In our use case that would be periods of the exposome. Episodes have these characteristics:
+OMOP CDM episodes, in general, are stages in a life cycle. Episodes have these characteristics:
 
 - episode_id is a unique identifier for each episode
 - person_id is the record id of a person in the person table
@@ -45,7 +45,7 @@ OMOP CDM episodes, in general, are stages in a life cycle. In our use case that 
 - episode_parent_id could be used to stack eras and their trends hierarchically
 - episode_number can be used to order the children of a parent episode
 
-An episode_event record has a foreign key that in our use case points to a record in the external_exposure_era table. It sweeps up temporally comparable eras and their trends in an episode.
+An episode_event record has a foreign key that in our use case points to a record in the external_exposure_era table. A collection of episode_events in our use case sweeps up temporally comparable eras and their trends into an episode. The episode in our use case is a slice of the environment.
 
 
 
