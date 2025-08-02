@@ -11,7 +11,7 @@ Together they produce an **_aggregation_**.
 
 The aggregation may not be constrained. Typically though aggregations have at least two constraintProperties. 
 
-* one **_constraintProperty_** describes the _**spatial coverage**_ of the StatisticalVariable
-* the other **_constraintProperty_** describes the _**temporal coverage**_ of the StatisticalVariable
+* one **_constraintProperty_** breaks out the statistic by its _**spatial coverage**_
+* the other **_constraintProperty_** breaks out the statistic by its _**temporal coverage**_ which is expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format
 
-Both of these constraintProperties can be complex.
+
