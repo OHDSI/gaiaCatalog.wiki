@@ -13,3 +13,5 @@ The aggregation may not be constrained. Typically though aggregations have at le
 
 * one **_constraintProperty_** describes the _**spatial coverage**_ of the StatisticalVariable
 * the other **_constraintProperty_** describes the _**temporal coverage**_ of the StatisticalVariable
+
+Both of these constraintProperties can be complex.
