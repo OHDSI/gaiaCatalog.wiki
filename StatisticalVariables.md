@@ -14,4 +14,4 @@ The aggregation may not be constrained. Typically though aggregations have at le
 * one **_constraintProperty_** breaks out the statistic by its _**spatial coverage**_
 * the other **_constraintProperty_** breaks out the statistic by its _**temporal coverage**_ which is expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format
 
-
+Besides these two constraintProperties, a statistic may take other dimensions as well.
