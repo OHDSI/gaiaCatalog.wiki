@@ -4,5 +4,12 @@ In a schema.org Dataset these aggregates are represented by a [StatisticalVariab
 
 StatisticalVariable is in the "new" schema.org area, so its use is not entirely settled. So far it looks like this.
 
-* there is something that the StatisticalVariable is aggregating: it is the measuredProperty
-* there is the aggregator: the statType
+* there is something that the StatisticalVariable is aggregating: it is the **_measuredProperty_**
+* there is the aggregator: the **_statType_**
+
+Together they produce an **_aggregation_**.
+
+The aggregation may not be constrained. Typically though aggregations have at least two constraintProperties. 
+
+* one **_constraintProperty_** describes the _**spatial coverage**_ of the StatisticalVariable
+* the other **_constraintProperty_** describes the _**temporal coverage**_ of the StatisticalVariable
