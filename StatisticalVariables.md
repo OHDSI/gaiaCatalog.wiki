@@ -18,3 +18,6 @@ The aggregation may not be constrained. Typically though aggregations have at le
 > An ISO 8601 expression is able to _**completely**_ represent a _**time series**_
 
 Besides these two constraintProperties, a statistic may take other dimensions as well. Like urban/rural.
+
+> [!IMPORTANT]
+> Depending on the consistency of their constraintProperties, a collection of StatisticalVariables can be translated into either an [SDMX Information Model](https://sdmx.org/wp-content/uploads/SDMX_2-1_SECTION_2_InformationModel_2020-07.pdf) or the [RDF Data Cube Vocabulary](https://www.w3.org/TR/vocab-data-cube/)
