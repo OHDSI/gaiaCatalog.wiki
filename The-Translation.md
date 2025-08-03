@@ -1,7 +1,7 @@
 > [!NOTE]
 > Translation here goes from a StatisticalVariable to the OMOP CDM. There are several topics...
 ### Time series 
-A [StatisticalVariable](https://schema.org/StatisticalVariable) has a timePeriod constraintProperty specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format you can say that a StatisticalVariable is a time series. 
+A [StatisticalVariable](https://schema.org/StatisticalVariable) has a timePeriod constraintProperty specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format you can say that a StatisticalVariable represents a time series. 
 
 Indeed, you can say this about a StatisticalVariable:
 
@@ -12,7 +12,7 @@ Indeed, you can say this about a StatisticalVariable:
 
 A StatisticalVariable with a timePeriod constraintProperty like this translates into many OMOP CDM external_exposures -- one for each repetition. Proposed changes to the external_exposure table to capture the measuredProperty and the statistic through which it gets aggregated can be found [here](https://github.com/OHDSI/gaiaCatalog/issues/7?issue=OHDSI%7CgaiaCatalog%7C19). 
 
-We propose to mark the repetition of external exposures with an external_exposure_era table in the OMOP CDM that groups all the individual observations. For example, the [drug_era](https://ohdsi.github.io/CommonDataModel/cdm54.html#drug_era) table includes a count of its drug_exposure records. Generally speaking, OMOP CDM era tables put individual occurrence records into one or more time series, depending on their continuity.
+We propose to mark the repetition of external exposures with an external_exposure_era table in the OMOP CDM that groups all the exposures a little like the [drug_era](https://ohdsi.github.io/CommonDataModel/cdm54.html#drug_era) table which  keeps an account of its drug_exposure records. Generally speaking, OMOP CDM era tables put individual occurrence records into one or more time series, depending on their continuity.
 
 The OMOP CDM has these era tables: drug_era, dose_era and condition_era.
 
@@ -29,7 +29,7 @@ The external_exposure_era table might be defined as follows:
 - external_exposure_era_number_of_observation_gaps as determined by the computer like the number of gaps between these observations
 - external_exposure_era_trend takes a value_as_concept_id where the concept for trend needs to consider _**change**_, its _**direction**_ and whether or not that direction persists -- _**monotonicity**_ -- across the time series as discussed [here](https://towardsdatascience.com/understanding-time-series-trend-addfd9d7764e/). 
 > [!NOTE]
-> Each external_exposure has a foreign key that goes to a record in the external_exposure_era table
+> Each external_exposure, as we review its design, might have a foreign key that goes to a record in the external_exposure_era table
 
 > [!WARNING]
 > external_exposure_era_trend is a fact a human would have to assist a computer in completing
