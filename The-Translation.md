@@ -41,7 +41,7 @@ The external_exposure_era table might be defined as follows:
 > [!Warning]
 > This section is speculative...
 
-OMOP CDM episodes, in general, are stages/phases in the life cycle of a thing. The thing might be a disease or a treatment. In our use case it is a biome that is rapidly changing over time.
+OMOP CDM episodes, in general, are stages/phases in the life cycle of a thing. The thing might be a disease or a treatment. In our use case it is one of the many region-specific [biomes](https://en.wikipedia.org/wiki/Biome) that are trending over time.
 
 Episodes have these characteristics:
 
