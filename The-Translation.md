@@ -10,7 +10,9 @@ Indeed, you can say this about a StatisticalVariable:
 - its statistic occurs over an _**interval**_ such as a day, a month or a year
 - it contains a succession of statistics, one for each interval **_repetition_** that the timePeriod constraintProperty specifies
 
-A StatisticalVariable with a timePeriod constraintProperty like this translates into many OMOP CDM external_exposures -- one for each repetition -- together with a record in an external_exposure_era table in the OMOP CDM that groups all the individual observations. For example, the [drug_era](https://ohdsi.github.io/CommonDataModel/cdm54.html#drug_era) table includes a count of its drug_exposure records. Generally speaking, OMOP CDM era tables put individual occurrence records into one or more time series, depending on their continuity.
+A StatisticalVariable with a timePeriod constraintProperty like this translates into many OMOP CDM external_exposures -- one for each repetition. Proposed changes to the external_exposure table to capture the measuredProperty and the statistic through which it gets aggregated can be found [here](https://github.com/OHDSI/gaiaCatalog/issues/7?issue=OHDSI%7CgaiaCatalog%7C19). 
+
+We propose to mark the repetition of external exposures with an external_exposure_era table in the OMOP CDM that groups all the individual observations. For example, the [drug_era](https://ohdsi.github.io/CommonDataModel/cdm54.html#drug_era) table includes a count of its drug_exposure records. Generally speaking, OMOP CDM era tables put individual occurrence records into one or more time series, depending on their continuity.
 
 The OMOP CDM has these era tables: drug_era, dose_era and condition_era.
 
@@ -50,7 +52,7 @@ Episodes have these characteristics:
 - episode_parent_id could be used to stack eras and their trends hierarchically
 - episode_number can be used to order the children of a parent episode
 
-An episode_event record has a foreign key that in our use case points to a record in the external_exposure_era table. A collection of episode_events in our use case sweeps up temporally comparable eras and their trends into an episode. The episode in our use case is a moment of the biome.
+An episode_event record has a foreign key that in our use case points to a record in the external_exposure_era table. A collection of episode_events in our use case sweeps up temporally comparable eras and their trends into an episode. The episode in our use case is a moment of the [biome](https://en.wikipedia.org/wiki/Biome). Each moment/event of the biome and its geographic region might include trends from its territorial, aquatic and/or underground ecosystems.
 
 
 
