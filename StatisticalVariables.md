@@ -11,7 +11,7 @@ Together they produce an **_aggregation_**.
 
 The aggregation may not be constrained. Typically though aggregations have at least two constraintProperties. 
 
-* one **_constraintProperty_** breaks out the statistic by its _**spatial coverage**_
+* one **_constraintProperty_** breaks out the statistic by its _**spatial coverage**_ which is represented in terms of [GeoCoordinates](https://schema.org/GeoCoordinates) (longitude and latitude) or a [GeoShape](https://schema.org/GeoShape) -- one GeoCoordinates or GeoShape for each separate place that is specified in the spatial coverage
 * the other **_constraintProperty_** breaks out the statistic by its _**temporal coverage**_ which is expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format
 
 Besides these two constraintProperties, a statistic may take other dimensions as well. Like urban/rural.
