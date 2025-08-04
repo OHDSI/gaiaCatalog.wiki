@@ -1,7 +1,7 @@
 > [!NOTE]
 > Translation here goes from a StatisticalVariable to the OMOP CDM. There are several topics...
 ### Time series 
-A [StatisticalVariable](https://schema.org/StatisticalVariable) has a timePeriod constraintProperty specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format you can say that a StatisticalVariable can represent a time series. 
+A [StatisticalVariable](https://schema.org/StatisticalVariable) has a timePeriod constraintProperty specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format a StatisticalVariable can represent a time series. 
 
 Indeed, you can say this about a StatisticalVariable:
 
@@ -56,8 +56,3 @@ Episodes have these characteristics:
 - episode_number can be used to order the children of a parent episode
 
 An episode_event record has a foreign key that in our use case points to a record in the external_exposure_era table. A collection of episode_events in our use case sweeps up temporally comparable eras and their trends into an episode. The episode in our use case is a moment of the [biome](https://en.wikipedia.org/wiki/Biome). Each moment/event of the biome and its geographic region might include trends from its territorial, aquatic and/or underground ecosystems.
-
-
-
-
-
