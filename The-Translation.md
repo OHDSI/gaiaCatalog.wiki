@@ -1,7 +1,7 @@
 > [!NOTE]
 > Translation here goes from a StatisticalVariable to the OMOP CDM. There are several topics...
 ### Time series 
-A [StatisticalVariable](https://schema.org/StatisticalVariable) has a timePeriod constraintProperty specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format you can say that a StatisticalVariable represents a time series. 
+A [StatisticalVariable](https://schema.org/StatisticalVariable) has a timePeriod constraintProperty specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format you can say that a StatisticalVariable can represent a time series. 
 
 Indeed, you can say this about a StatisticalVariable:
 
