@@ -10,7 +10,7 @@ Indeed, you can say this about a StatisticalVariable:
 - its statistic occurs over an _**interval**_ such as a day, a month or a year
 - it contains a succession of statistics, one for each interval **_repetition_** that the timePeriod constraintProperty specifies
 
-A StatisticalVariable with a timePeriod constraintProperty like this translates into many OMOP CDM external_exposures -- one for each repetition. Proposed changes to the external_exposure table to capture the measuredProperty and the statistic through which it gets aggregated can be found [here](https://github.com/OHDSI/gaiaCatalog/issues/7?issue=OHDSI%7CgaiaCatalog%7C19). 
+A StatisticalVariable with a timePeriod constraintProperty like this translates into many OMOP CDM external_exposures -- one for each repetition. Proposed changes to the external_exposure table to capture the measuredProperty and the statistic through which it gets "statisticized" can be found [here](https://github.com/OHDSI/gaiaCatalog/issues/7?issue=OHDSI%7CgaiaCatalog%7C19). 
 
 We propose to mark the repetition of external exposures with an external_exposure_era table in the OMOP CDM that groups all the exposures a little like the [drug_era](https://ohdsi.github.io/CommonDataModel/cdm54.html#drug_era) table which  keeps an account of its drug_exposure records. Generally speaking, OMOP CDM era tables put individual occurrence records into one or more time series, depending on their continuity.
 
