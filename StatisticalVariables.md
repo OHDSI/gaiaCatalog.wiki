@@ -1,11 +1,11 @@
-There is a class of data points that are not the place-based observations made by "sensors" like satellites, IoT and some CDEs. Instead they are _**aggregates**_ of these observations. Examples of aggregates include the 95th percentile of 24 hour rainfall, daily PM2.5, the ERA5 climate reanalysis dataset that provides hourly estimates of a large number of atmospheric, land, and oceanic climate variables drawn from the observations of the Copernicus satellite and various SDoH indices.
+There is a class of data points that are not the place-based observations made by "sensors" like satellites, IoT and some CDEs. Instead they are _**statistics**_ based on these observations. Examples of statistics include the 95th percentile of 24 hour rainfall, daily PM2.5, the ERA5 climate reanalysis dataset that provides _**hourly estimates**_ of a large number of atmospheric, land, and oceanic climate variables drawn from the observations of the Copernicus satellite as well as various [SDoH indices](http://www.ncbi.nlm.nih.gov/books/NBK592585/).
 
-In a schema.org Dataset these aggregates are represented by a [StatisticalVariable](https://schema.org/StatisticalVariable).
+In a schema.org Dataset these statistics are represented by a [StatisticalVariable](https://schema.org/StatisticalVariable).
 
 StatisticalVariable is in the "new" schema.org area, so its use is not entirely settled. So far it looks like this.
 
-* there is something that the StatisticalVariable is statisticizing: it is the **_measuredProperty_** like precipitation
-* there is the statisticizer: it performs a calculation/operation on a set of measuredProperty observations and has a **_statType_** like the mode or mean
+* there is something that the StatisticalVariable is "statisticizing": it is the **_measuredProperty_** like precipitation
+* there is the "statisticizer": it performs a calculation/operation on a set of measuredProperty observations and has a **_statType_** like the mode or mean
 
 > [!TIP]
 > See [statistic](https://bioportal.bioontology.org/ontologies/STATO?p=classes&conceptid=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FSTATO_0000039) in the [Statistics Ontology](https://bioportal.bioontology.org/ontologies/STATO) (STATO) for a thoughtful set of statistical terms
