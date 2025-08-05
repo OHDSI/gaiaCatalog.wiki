@@ -1,20 +1,20 @@
 > [!NOTE]
 > Translation here goes from a [StatisticalVariable](https://schema.org/StatisticalVariable) to the [OMOP CDM](https://ohdsi.github.io/CommonDataModel/cdm54.html). There are several topics...
-### Time series 
-A StatisticalVariable has a timePeriod constraintProperty specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format a StatisticalVariable can represent a time series. 
+# Time series 
+A StatisticalVariable has a timePeriod constraintProperty specified in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601). Using that format a StatisticalVariable can represent a _**time series**_. 
 
 Indeed, you can say this about a StatisticalVariable:
 
 - it has a **_measuredProperty_** like maximum temperature or the PM2.5 concentration
 - its measuredProperty is the subject of a **_statistic_** like an average
 - its statistic occurs over an _**interval**_ such as a day, a month or a year
-- it contains a succession of statistics, one for each interval **_repetition_** that the timePeriod constraintProperty specifies
+- a StatisticalVariable contains a succession of statistics, one for each interval **_repetition_** that the timePeriod constraintProperty specifies
 
-A StatisticalVariable with a timePeriod constraintProperty like this translates into many OMOP CDM external_exposures -- one for each repetition. Proposed changes to the external_exposure table to capture the measuredProperty and the statistic through which it gets "statisticized" can be found [here](https://github.com/OHDSI/gaiaCatalog/issues/7?issue=OHDSI%7CgaiaCatalog%7C19). 
+A StatisticalVariable with a timePeriod constraintProperty like this translates into _**many**_ OMOP CDM external_exposures -- one for each repetition. Proposed changes to the external_exposure table to capture the measuredProperty and the statistic through which a measuredProperty gets "statisticized" can be found [here](https://github.com/OHDSI/gaiaCatalog/issues/7?issue=OHDSI%7CgaiaCatalog%7C19). 
 
 We propose to mark the repetition of external exposures with an external_exposure_era table in the OMOP CDM that groups all the exposures a little like the [drug_era](https://ohdsi.github.io/CommonDataModel/cdm54.html#drug_era) table which  keeps an account of its drug_exposure records. Generally speaking, OMOP CDM era tables put individual occurrence records into one or more time series, depending on their continuity.
 
-The OMOP CDM has these era tables: drug_era, dose_era and condition_era.
+The OMOP CDM so far has these era tables: drug_era, dose_era and condition_era.
 
 external_exposure_era would be created automatically just like other OMOP CDM era tables are.
 
@@ -34,9 +34,9 @@ The external_exposure_era table might be defined as follows:
 > [!WARNING]
 > external_exposure_era_trend is a fact a human would have to assist a computer in completing
 
-### Stacking eras
+# Stacking eras
 > [!NOTE]
-> In reality, at a particular place, multiple climate and/or SDoH statistics may be in play each with their own _**trend**_ across the same time period. In the OMOP CDM we can capture the _**confluence**_ of different climate and/or SDoH statistical _**trends**_ across a time period using the [episode](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode) and [episode_event](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode_event) tables. An episode_event corresponds to a _**statistical trend**_ and an episode is a collection of these events.
+> In reality, at a particular place, multiple climate and/or SDoH statistics may be in play each with their own _**trend**_ across the same time period. In the OMOP CDM we can capture the _**confluence**_ of different climate and/or SDoH statistical _**trends**_ across a time period using the [episode](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode) and [episode_event](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode_event) tables. In our case an episode_event corresponds to a _**statistical trend**_ and an episode may be a collection of these events.
 
 > [!Warning]
 > This section is speculative...
