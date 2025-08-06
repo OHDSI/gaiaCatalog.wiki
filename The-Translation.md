@@ -36,12 +36,12 @@ The external_exposure_era table might be defined as follows:
 
 # Stacking eras
 > [!NOTE]
-> In reality, at a particular place, multiple climate and/or SDoH statistics may be in play each with their own _**trend**_ across the same time period. In the OMOP CDM we can capture the _**confluence**_ of different climate and/or SDoH statistical _**trends**_ across a time period using the [episode](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode) and [episode_event](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode_event) tables. In our case an episode_event corresponds to a _**statistical trend**_ and an episode may be a collection of these events.
+> In reality, at a particular place, multiple climate and/or SDoH statistics may be in play each with their own _**trend**_ across the same time period. In the OMOP CDM we can capture the _**confluence**_ of different climate and/or SDoH statistical _**trends**_ across a time period using the [episode](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode) and [episode_event](https://ohdsi.github.io/CommonDataModel/cdm54.html#episode_event) tables. In our case an episode_event corresponds to a _**statistical trend**_ and an episode may be a collection of these events at a geographic location.
 
 > [!Warning]
 > This section is speculative...
 
-OMOP CDM episodes, in general, are stages/phases in the life cycle of a thing. The thing might be a disease or a treatment. In our use case it is one of the many region-specific [biomes](https://en.wikipedia.org/wiki/Biome) that are trending over time.
+OMOP CDM episodes, in general, are stages/phases in the life cycle of a thing. The thing might be a disease or a treatment. In our use case it is one of the many geography-specific [biomes](https://en.wikipedia.org/wiki/Biome) that are trending over time.
 
 Episodes have these characteristics:
 
