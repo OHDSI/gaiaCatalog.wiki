@@ -41,7 +41,7 @@ The external_exposure_era table might be defined as follows:
 > [!Warning]
 > This section is speculative...
 
-OMOP CDM episodes, in general, are stages/phases in the life cycle of a thing. The thing might be a disease or a treatment. In our use case it is one of the many geography-specific [biomes](https://en.wikipedia.org/wiki/Biome) that are trending over time.
+OMOP CDM episodes, in general, are stages/phases in the life cycle of a thing. The thing might be a disease or a treatment. In our use case it is a [biome](https://en.wikipedia.org/wiki/Biome). Biomes are geography specific.
 
 Episodes have these characteristics:
 
@@ -55,4 +55,4 @@ Episodes have these characteristics:
 - episode_parent_id could be used to stack eras and their trends hierarchically
 - episode_number can be used to order the children of a parent episode
 
-An episode_event record has a foreign key that in our use case points to a record in the external_exposure_era table. A collection of episode_events in our use case sweeps up temporally comparable eras and their trends into an episode. The episode in our use case is a moment of the [biome](https://en.wikipedia.org/wiki/Biome). Each moment/event of the biome and its geographic region might include trends from its territorial, aquatic and/or underground ecosystems.
+An episode_event record has a foreign key that in our use case points to a record in the external_exposure_era table. Here a collection of episode_events sweeps up _**temporally comparable eras**_ and their trends into an episode. This episode, in turn, is a moment in the lifecycle of a [biome](https://en.wikipedia.org/wiki/Biome). Each of its moment might include trends from its territorial, aquatic and/or underground ecosystems.
