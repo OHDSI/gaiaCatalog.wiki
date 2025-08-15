@@ -1,3 +1,5 @@
 The OMOP CDM 5.4 location table hosts both the current location of a person and the locations of any care sites a person visits. A care site might be a hospital, a clinic or the office of a provider. These records are typically created in the course of ETLing visit data into an OMOP instance.
 
-The same ETL could construct the straight line distance between a person's current location and each of the care sites a person has visited. These distances to care could in turn be recorded as observations in the OMOP CDM 5.4 observation table
+The same ETL could construct the straight line distance between a person's current location and each of the care sites a person has visited. These distances to care could in turn be recorded as observations in the OMOP CDM 5.4 observation table.
+
+Finally, each of these distance to care observations can be the target of an external_exposure using its exposure_event_id and exp_event_field_concept_id fields. From these external_exposures it is possible to assess how "fraught" each distance to care actually is.
