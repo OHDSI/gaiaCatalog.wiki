@@ -2,4 +2,4 @@ The OMOP CDM 5.4 location table hosts both the current location of a person and 
 
 The same ETL could construct the straight line distance between a person's current location and each of the care sites a person has visited. These distances to care could in turn be recorded as observations in the OMOP CDM 5.4 observation table.
 
-Finally, each of these distance to care observations can be the target of an external_exposure using its exposure_event_id and exp_event_field_concept_id fields. See [here](). From these external_exposures it is possible to assess how "fraught" each distance to care actually is.
+Finally, each of these distance to care observations can be the target of an external_exposure using its exposure_event_id and exp_event_field_concept_id fields. See [here](https://github.com/OHDSI/gaiaCatalog/issues/7?issue=OHDSI%7CgaiaCatalog%7C19). From these external_exposures it is possible to assess how "fraught" each distance to care actually is.
