@@ -1,0 +1,1 @@
+Informed by Senegal/Cameroon Air Pollution use case, a record in the OMOP CDM external_exposure table might look like [this](https://github.com/OHDSI/gaiaCatalog/blob/main/examples/data/external_exposure%20table%20air%20pollution%20example.pdf)
